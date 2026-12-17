@@ -24,6 +24,9 @@ class SshfsFuseT < Formula
     # The headers' path has a space, which CPPFLAGS can't carry
     (buildpath/"fuse-t-include").install_symlink Dir["#{FUSE_T_INCLUDE}/*"]
     ENV.append "CPPFLAGS", "-I#{buildpath}/fuse-t-include"
+    # Homebrew's compiler shim drops -L/usr/local/lib outside a /usr/local prefix
+    (buildpath/"fuse-t-lib").install_symlink FUSE_T_LIB
+    ENV.append "LDFLAGS", "-L#{buildpath}/fuse-t-lib"
     # Linked to FUSE-T's dylib, so its upgrades reach sshfs without a rebuild
     ENV.append "LDFLAGS", "-Wl,-rpath,#{File.dirname(FUSE_T_LIB)}"
 
