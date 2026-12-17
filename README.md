@@ -2,9 +2,9 @@
 
 ## How do I install these formulae?
 
-`brew install omegak/brewery/<formula>`
+`brew install omegak/tap/<formula>`
 
-Or `brew tap omegak/brewery` and then `brew install <formula>`.
+Or `brew tap omegak/tap` and then `brew install <formula>`.
 
 ## Documentation
 
